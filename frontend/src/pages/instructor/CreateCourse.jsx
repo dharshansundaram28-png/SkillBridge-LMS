@@ -32,8 +32,10 @@ const CreateCourse = () => {
   }, [dispatch]);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev)=>({
+      ...prev,
+      [e.target.name] : e.target.value,
+  }))
   };
 
   const handleSubmit = async (e) => {

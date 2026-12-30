@@ -19,18 +19,42 @@ const STATUS_STYLES = {
 
 const CourseCard = ({
   course,
+  mode = "public", // "public" | "dashboard" | "myCourses"
   showStatus = false,
   actions = null,
   to = null,
+  editTo = null,
+  onViewDetails = null,
+  onEdit = null,
 }) => {
+  const courseId = course?._id || course?.id;
+  const detailsRoute = courseId ? `/courses/${courseId}` : "/courses";
+  const targetRoute = to || detailsRoute;
+  const editRoute =
+    editTo ||
+    (courseId ? `/instructor/courses/${courseId}/edit` : "/instructor/dashboard");
+
   const thumbSrc = course?.thumbnail?.url || FALLBACK_THUMBNAIL;
-  const priceLabel =
-    Number(course?.price) > 0 ? `₹${course.price}` : "Free";
+  const priceLabel = Number(course?.price) > 0 ? `₹${course.price}` : "Free";
   const instructorName =
     typeof course?.instructor === "object"
       ? course.instructor?.name
       : "Instructor";
   const statusKey = (course?.status || "pending").toLowerCase();
+
+  const handleViewDetailsClick = (e) => {
+    if (typeof onViewDetails === "function") {
+      e.preventDefault();
+      onViewDetails(course);
+    }
+  };
+
+  const handleEditClick = (e) => {
+    if (typeof onEdit === "function") {
+      e.preventDefault();
+      onEdit(course);
+    }
+  };
 
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md flex flex-col">
@@ -74,17 +98,26 @@ const CourseCard = ({
             {instructorName}
           </span>
 
-          {to ? (
+          {mode === "dashboard" ? (
             <Link
-              to={to}
+              to={editRoute}
+              onClick={handleEditClick}
               className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
             >
               Edit
             </Link>
-          ) : null}
+          ) : (
+            <Link
+              to={targetRoute}
+              onClick={handleViewDetailsClick}
+              className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+            >
+              View Details
+            </Link>
+          )}
         </div>
 
-        {actions ? (
+        {mode !== "dashboard" && actions ? (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {actions}
           </div>

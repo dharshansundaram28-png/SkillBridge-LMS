@@ -29,11 +29,6 @@ const AdminDashboard = () => {
     dispatch(updateCourseStatus({ id, status }));
   };
 
-  const handleDelete = (id, title) => {
-    if (!window.confirm(`Delete course "${title}"?`)) return;
-    dispatch(deleteCourse(id));
-  };
-
   const pendingCount = adminCourses.filter(
     (c) => c.status === "pending"
   ).length;
@@ -108,14 +103,6 @@ const AdminDashboard = () => {
                     className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-500 disabled:opacity-50"
                   >
                     Reject
-                  </button>
-                  <button
-                    type="button"
-                    disabled={actionLoading}
-                    onClick={() => handleDelete(course._id, course.title)}
-                    className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
-                  >
-                    Delete
                   </button>
                 </>
               }

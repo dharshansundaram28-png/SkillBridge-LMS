@@ -5,6 +5,10 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const courseRoutes = require("./routes/courseRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const enrollRoutes = require("./routes/enrollmentRoutes");
+const lessonRoutes = require("./routes/lessonRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
+const progressRoutes = require("./routes/progressRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 dotenv.config();
@@ -22,6 +26,10 @@ app.get("/", (req, res) => {
 app.use("/api", authRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/admin",adminRoutes)
+app.use("/api/enrollments",enrollRoutes)
+app.use("/api/lessons", lessonRoutes);
+app.use("/api/reviews", reviewRoutes);
+app.use("/api/progress", progressRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

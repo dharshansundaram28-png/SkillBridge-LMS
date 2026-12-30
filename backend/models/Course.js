@@ -1,4 +1,35 @@
-const mongoose =  require("mongoose");
+const mongoose = require("mongoose");
+
+const lessonSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: [true, "Lesson title is required"],
+      trim: true,
+    },
+    description: {
+      type: String,
+      default: "",
+    },
+    videoUrl: {
+      type: String,
+      default: "",
+    },
+    content: {
+      type: String,
+      default: "",
+    },
+    duration: {
+      type: Number,
+      default: 0,
+    },
+    order: {
+      type: Number,
+      default: 0,
+    },
+  },
+  { _id: true }
+);
 
 const courseSchema = new mongoose.Schema(
   {
@@ -36,8 +67,9 @@ const courseSchema = new mongoose.Schema(
       enum: ["pending", "approved", "rejected"],
       default: "pending",
     },
+    lessons: [lessonSchema],
   },
   { timestamps: true }
 );
 
-module.exports =  mongoose.model("Course", courseSchema);
+module.exports = mongoose.model("Course", courseSchema);

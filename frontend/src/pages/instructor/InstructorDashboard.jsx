@@ -102,6 +102,7 @@ const InstructorDashboard = () => {
                 course={course}
                 showStatus
                 to={`/instructor/courses/${course._id}/edit`}
+                mode="dashboard"
               />
             ))}
           </div>

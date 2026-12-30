@@ -4,12 +4,23 @@ const cloudinary =  require("../config/cloudinary.js");
 const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
   new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder, resource_type: resourceType },
+      {
+        folder,
+        resource_type: resourceType,
+      },
       (error, result) => {
-        if (error) return reject(error);
-        resolve(result);
+          if (error) {
+            console.log("CLOUDINARY ERROR:", error);
+            console.log("ERROR RESPONSE:", error.error);
+            console.log("ERROR MESSAGE:",error.message);
+            
+            return reject(error);
+          }
+
+          resolve(result); 
       }
     );
+
     stream.end(buffer);
   });
 
@@ -43,8 +54,7 @@ const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
 
     res.status(201).json(course);
   } catch (err) {
-    console.log(err.message);
-    
+    console.error("CLOUDINARYY ERROR: ",err);
     next(err);
   }
 };
@@ -121,15 +131,30 @@ const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
     if (category !== undefined) course.category = category;
     if (price !== undefined) course.price = Number(price);
 
-    if (req.file) {
+    console.log("Update course Hit");
+    console.log("REQ.FILE:",req.file ? req.file.originalname : "NO File");
+
+   if (req.file) {
       if (course.thumbnail?.publicId) {
-        await cloudinary.uploader.destroy(course.thumbnail.publicId);
+        console.log("OLD IMAGE DELETE START");
+
+        const result = await cloudinary.uploader.destroy(
+          course.thumbnail.publicId
+        );
+
+        console.log("OLD IMAGE DELETE SUCCESS:", result);
       }
+
+      console.log("NEW IMAGE UPLOAD START");
+
       const uploaded = await uploadBufferToCloudinary(
         req.file.buffer,
         "skillbridge/thumbnails",
         "image"
       );
+
+      console.log("NEW IMAGE UPLOAD SUCCESS:", uploaded.secure_url);
+
       course.thumbnail = {
         url: uploaded.secure_url,
         publicId: uploaded.public_id,
@@ -141,6 +166,7 @@ const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
     const updated = await course.save();
     res.json(updated);
   } catch (err) {
+    console.log("Update Course Error: " , err);
     next(err);
   }
 };

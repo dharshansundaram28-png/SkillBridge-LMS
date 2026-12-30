@@ -21,17 +21,13 @@ const courseService = {
 
   // Instructor -> create course (FormData supports optional thumbnail file)
   createCourse: async (formData) => {
-    const res = await api.post("/courses", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+    const res = await api.post("/courses", formData);
     return res.data;
   },
 
   // Instructor -> update course
   updateCourse: async (id, formData) => {
-    const res = await api.put(`/courses/${id}`, formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+    const res = await api.put(`/courses/${id}`, formData);
     return res.data;
   },
 

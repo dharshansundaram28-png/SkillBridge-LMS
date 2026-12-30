@@ -80,6 +80,12 @@ const MyCourses = () => {
                   >
                     Edit
                   </Link>
+                  <Link
+                      to={`/instructor/courses/${course._id}/lessons`}
+                      className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                    >
+                      Manage Lessons
+                  </Link>
                   <button
                     type="button"
                     disabled={actionLoading}
